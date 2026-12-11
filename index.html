@@ -6,7 +6,7 @@
 <title>Faiz Mulla — Full-Stack and 3D Web Developer</title>
 <meta name="claude:search" content="A personal portfolio website for a full-stack and 3D web developer. Visitors explore an interactive WebGL hero, skills, experience timeline and project case studies, play a browser air hockey game, and open a hidden command-line terminal. Deep teal and coral styling, like an interactive developer resume or personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b2523;--bg2:#0f302d;--line:#1f4a45;--ink:#eef7f3;--mute:#9cc0b8;--acc:#ff6a3d;--mint:#9ff0cf;--sun:#ffd166}
 *{box-sizing:border-box;min-width:0}
@@ -62,7 +62,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div>
-      <div class="tag"><i></i>Senior Software Developer · Vadodara, India</div>
+      <div class="tag" data-c="⚠ Chaos mode engaged · do not touch anything"><i></i>Senior Software Developer · Vadodara, India</div>
       <h1><span id="nm1">Mohammad</span><span id="nm2" style="color:var(--ink)">Faiz Mulla</span></h1>
       <p class="role">I build <b>production web apps</b> that serve <b>400,000+ users</b> — and <b>3D, AR and XR</b> worlds you can walk around in.</p>
       <div class="cta">
@@ -96,7 +96,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 @media(max-width:860px){.about{grid-template-columns:1fr;gap:10px}}
 </style>
 <section id="about"><div class="wrap about">
-  <h2 class="rv">Two halves of one developer.</h2>
+  <h2 class="rv" data-c="Two halves. Zero chill.">Two halves of one developer.</h2>
   <div class="rv">
     <p>By day I'm a <b>Senior Software Developer at Equanimous Technologies</b>, writing the backend, CMS and integrations behind large production platforms — background workers, AWS S3, WhatsApp chatbots, SMS OTP, payments.</p>
     <p>The rest of the time I'm pushing the browser past where it usually goes: <b>Three.js and React Three Fiber</b> configurators, <b>location-based WebAR</b> games, and <b>mixed-reality</b> experiences for Jio Glasses.</p>
@@ -120,7 +120,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 @media(max-width:860px){.pj{grid-template-columns:1fr}}
 </style>
 <section id="work"><div class="wrap">
-  <h2 class="rv">Things I've built</h2>
+  <h2 class="rv" data-c="Things I built (that still work)">Things I've built</h2>
   <div class="pj" id="pj"></div>
 </div></section>
 
@@ -140,7 +140,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 @media(max-width:600px){.edu{grid-template-columns:1fr}}
 </style>
 <section id="exp"><div class="wrap">
-  <h2 class="rv">Experience</h2>
+  <h2 class="rv" data-c="Side quests completed">Experience</h2>
   <div class="tl">
     <div class="job rv"><div class="d">May 2023 — Present</div><h3>Senior Software Developer</h3><div class="w">Equanimous Technologies · Vadodara, Gujarat</div>
       <ul><li>Develop and maintain production web apps, backend functionality and CMS platforms in modern JavaScript.</li><li>Build frontend and backend features in React.js and Node.js, integrating REST APIs and third-party services.</li><li>Work on interactive 3D web experiences, AI-powered workflows and integrations across client projects.</li><li>Troubleshoot issues and work with cross-functional teams to improve application performance.</li><li>Use Claude Code and OpenAI Codex for AI-assisted implementation and debugging.</li></ul></div>
@@ -164,7 +164,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 @media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sk{grid-template-columns:1fr}}
 </style>
 <section id="skills"><div class="wrap">
-  <h2 class="rv">Toolbox</h2>
+  <h2 class="rv" data-c="Inventory">Toolbox</h2>
   <div class="sk" id="sk"></div>
 </div></section>
 
@@ -178,7 +178,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 </style>
 <section id="play"><div class="wrap play">
   <div class="rv">
-    <h2>Beat me at air hockey.</h2>
+    <h2 data-c="Beat me. I dare you.">Beat me at air hockey.</h2>
     <p>I built an XR Air Hockey game for Jio Glasses in Unity. This is its little browser cousin. Drag your coral paddle in the bottom half — first to 5 wins.</p>
     <div class="score"><div><small>You</small><span id="sY">0</span></div><div><small>Faiz-bot</small><span id="sB">0</span></div></div>
     <button class="btn" id="rst">Reset game</button>
@@ -197,7 +197,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
 footer kbd{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:5px;padding:2px 6px}
 </style>
 <section id="contact"><div class="wrap">
-  <h2>Let's build something weird.</h2>
+  <h2 data-c="Let's build something WEIRDER.">Let's build something weird.</h2>
   <p>Full-stack product work, a 3D configurator, or an AR experience — I'm open to roles and projects.</p>
   <div class="cl">
     <a class="btn p" href="mailto:m.faizmulla023@gmail.com">Email me</a>
@@ -245,6 +245,40 @@ footer kbd{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line)
 #chb{position:fixed;top:80px;right:16px;z-index:60;display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acc);color:#1a0b05;font:700 14px Manrope,sans-serif;border:0;cursor:pointer;animation:pu 1.5s infinite}
 #chb.on{display:inline-flex}
 </style>
+<style>
+/* ===== CHAOS MODE: the whole site turns into a brutalist arcade ===== */
+html.chaos{--bg:#ffe600;--bg2:#fff27a;--line:#111;--ink:#111;--mute:#2b2b2b;--acc:#ff2d95;--mint:#1b4dff;--sun:#ff2d95}
+html.chaos body{background:var(--bg) repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.05) 22px 44px)}
+html.chaos h1,html.chaos h2,html.chaos h3,html.chaos .logo,html.chaos .stats b{font-family:'Press Start 2P',monospace;letter-spacing:0;line-height:1.25}
+html.chaos #top h1{font-size:clamp(28px,5.2vw,64px)}html.chaos h2{font-size:clamp(20px,3.6vw,38px)}html.chaos .card h3,html.chaos .job h3{font-size:16px}html.chaos .stats b{font-size:clamp(20px,3vw,34px)}
+html.chaos h1 span,html.chaos h2{animation:glx 1.6s steps(2) infinite}
+@keyframes glx{0%,100%{text-shadow:3px 0 #ff2d95,-3px 0 #1b4dff}33%{text-shadow:-4px 2px #ff2d95,4px -2px #1b4dff;translate:2px 0}66%{text-shadow:2px -3px #1b4dff,-2px 3px #ff2d95;translate:-2px 1px}}
+html.chaos nav.s{background:#111;border-color:#111}html.chaos nav.s .logo,html.chaos nav.s ul a{color:#ffe600}
+html.chaos #work,html.chaos #skills{background:#1b4dff;color:#fff;border-color:#111}
+html.chaos #work h2,html.chaos #skills h2{color:#ffe600}
+html.chaos .card,html.chaos .sg,html.chaos .edu>div,html.chaos .job{color:#111;background:#fff;border:3px solid #111;border-radius:6px;box-shadow:8px 8px 0 #111;rotate:var(--r,0deg);animation:wob 2.6s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+html.chaos .job{padding:18px 18px 18px 22px}html.chaos .job::before{border-radius:0}
+@keyframes wob{to{rotate:calc(var(--r,0deg) * -1)}}
+html.chaos .card:hover,html.chaos .sg:hover{animation-play-state:paused;rotate:0deg;box-shadow:12px 12px 0 #ff2d95}
+html.chaos .sg span,html.chaos .chips span,html.chaos .stack3 span{border:2px solid #111;background:#ffe600;color:#111;border-radius:4px;display:inline-block;animation:bob .9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bob{to{translate:0 -5px;rotate:var(--r,0deg)}}
+html.chaos .btn{border:3px solid #111;border-radius:4px;box-shadow:5px 5px 0 #111;color:#111}html.chaos .btn.p{background:#ff2d95;color:#111}
+html.chaos .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #111}
+html.chaos .stats,html.chaos #contact{background:#ff2d95;color:#111}
+html.chaos .tag{background:#111;color:#ffe600;border-color:#111}
+html.chaos #ah{background:#111;border-color:#111;box-shadow:10px 10px 0 #ff2d95}
+html.chaos #cur{border-color:#111;mix-blend-mode:normal;background:#ff2d95}
+html.chaos .tl::before{background:repeating-linear-gradient(#111 0 10px,#ff2d95 10px 20px)}
+html.jolt header>.wrap,html.jolt section>.wrap,html.jolt .stats{transform:skewX(-8deg) translateX(10px);filter:invert(1)}
+#mq{position:fixed;left:0;right:0;bottom:0;z-index:55;height:38px;background:#111;color:#ffe600;overflow:hidden;display:none;font:400 12px/38px 'Press Start 2P',monospace;white-space:nowrap;border-top:3px solid #ff2d95}
+html.chaos #mq{display:block}
+#mq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:180;pointer-events:none;display:none}html.chaos #trail{display:block}
+html.chaos #chb{background:#111;color:#ffe600;border:3px solid #ff2d95;border-radius:4px}
+</style>
+<div id="mq" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
 <div id="kc" aria-hidden="true"></div>
 <div id="win" aria-live="polite"><canvas id="cf"></canvas><div><h3>CHEAT CODE<br>ACTIVATED</h3><p>+30 lives · chaos mode unlocked</p></div></div>
 <button id="chb" title="Turn chaos mode off">🔥 Chaos mode · click or Esc to calm</button>
@@ -316,7 +350,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('m.faizmulla023@gmail.com');toast('Email copied — talk soon!')}catch(e){toast('m.faizmulla023@gmail.com')}});
 
 /* ---------- three.js hero ---------- */
-let chaos=0,boom=0;
+let chaos=0,boom=0,setHero=()=>{};
 if(window.THREE){
   const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -331,7 +365,9 @@ if(window.THREE){
   const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.9,1),new THREE.MeshBasicMaterial({color:'#9ff0cf',wireframe:true,transparent:true,opacity:.08}));
   const G=new THREE.Group();G.add(pts,wire);S.add(G);
   const sg=new THREE.BufferGeometry(),sp=new Float32Array(1500);for(let i=0;i<1500;i++)sp[i]=(Math.random()-.5)*30;sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
-  S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.03,color:'#9cc0b8',transparent:true,opacity:.5})));
+  const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.03,color:'#9cc0b8',transparent:true,opacity:.5}));S.add(stars);
+  const paint=(a,b)=>{const A=new THREE.Color(a),B=new THREE.Color(b);for(let i=0;i<N;i++){tmp.copy(A).lerp(B,(base[i*3+1]+2)/4);col.set([tmp.r,tmp.g,tmp.b],i*3)}pg.attributes.color.needsUpdate=true};
+  setHero=on=>{paint(on?'#ff2d95':'#ff6a3d',on?'#1b4dff':'#9ff0cf');pts.material.size=on?.06:.035;wire.material.color.set(on?'#111111':'#9ff0cf');wire.material.opacity=on?.35:.08;stars.material.color.set(on?'#111111':'#9cc0b8')};
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w>860?2.3:0};
   const ro=new ResizeObserver(size);ro.observe(cv);size();
   const m={x:0,y:0,tx:0,ty:0};
@@ -433,7 +469,7 @@ github    github.com/faizmulla06`,
 [████████████████████] 100%
 <span class="y">✔ Great decision.</span> Redirecting you to contact...`},
  'sudo hire faiz':()=>cmds.hire(),
- chaos:()=>{chaos=chaos?0:1;$('#chb').classList.toggle('on',!!chaos);return chaos?'<span class="c">Chaos mode ON.</span> Look at the hero. Type chaos again to calm it.':'Chaos mode off.'},
+ chaos:()=>{setChaos(!chaos);return chaos?'<span class="c">Chaos mode ON.</span> Close me and look around. Type chaos again to calm it.':'Chaos mode off.'},
  game:()=>{close();location.hash='#play';return ''},
  ls:()=>'about.txt  projects/  skills.json  resume.pdf  secrets/',
  'cat secrets':()=>'Permission denied. Nice try though.',
@@ -448,13 +484,33 @@ T.addEventListener('click',e=>{if(e.target===T)close()});
 $('#tf').addEventListener('submit',e=>{e.preventDefault();const v=I.value;hist.push(v);hi=hist.length;I.value='';run1(v)});
 I.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){I.value=hist[--hi];e.preventDefault()}if(e.key==='ArrowDown'){I.value=hist[++hi]??'';hi=Math.min(hi,hist.length)}});
 
+/* ---------- chaos mode: whole-site takeover ---------- */
+const RT=document.documentElement;
+$('#mq').innerHTML='<div>'+Array(2).fill(['CHAOS MODE','HIRE FAIZ','400K+ USERS SERVED','THREE.JS','WEBAR','XR','NODE.JS','PRESS ESC TO ESCAPE','NO BUGS WERE HARMED']).map(a=>a.join(' ★ ')+' ★ ').join('')+'</div>';
+let actx;
+const beep=up=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notes=up?[523,659,784,1047,1319]:[784,523,392,262];notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.08;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.13)})}catch(e){}};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let joltT;
+const jolt=()=>{if(!chaos||reduce)return;RT.classList.add("jolt");setTimeout(()=>RT.classList.remove("jolt"),140);joltT=setTimeout(jolt,rnd(3500,7000))};
+const tr=$('#trail'),tc=tr.getContext('2d');let sparks=[],trRun=false;
+addEventListener('pointermove',e=>{if(!chaos||reduce)return;for(let i=0;i<3;i++)sparks.push({x:e.clientX,y:e.clientY,vx:rnd(-2,2),vy:rnd(-2,1),l:1,c:['#ff2d95','#1b4dff','#111'][i]});if(!trRun){trRun=true;requestAnimationFrame(drawTrail)}});
+function drawTrail(){if(tr.width!==innerWidth||tr.height!==innerHeight){tr.width=innerWidth;tr.height=innerHeight}tc.clearRect(0,0,tr.width,tr.height);sparks=sparks.filter(p=>(p.l-=.03)>0);sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;tc.fillStyle=p.c;tc.globalAlpha=p.l;const s=7*p.l;tc.fillRect(p.x-s/2,p.y-s/2,s,s)});tc.globalAlpha=1;if(sparks.length&&chaos)requestAnimationFrame(drawTrail);else{trRun=false;tc.clearRect(0,0,tr.width,tr.height)}}
+const swapText=on=>document.querySelectorAll('[data-c]').forEach(el=>{if(on){if(!el.dataset.o)el.dataset.o=el.innerHTML;el.textContent=el.dataset.c}else if(el.dataset.o){el.innerHTML=el.dataset.o}});
+const setChaos=on=>{
+  on=!!on;if(on===!!chaos)return;chaos=on?1:0;
+  RT.classList.toggle("chaos",on);chb.classList.toggle('on',on);
+  document.querySelectorAll('.card,.sg,.edu>div,.job,.sg span,.chips span,.stack3 span').forEach(el=>{el.style.setProperty('--r',rnd(-3.5,3.5).toFixed(1)+'deg');el.style.setProperty('--d',rnd(-2,0).toFixed(2)+'s')});
+  swapText(on);setHero(on);beep(on);
+  clearTimeout(joltT);if(on)joltT=setTimeout(jolt,1800);
+};
+
 /* ---------- keys: ` and Konami ---------- */
 const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0,kt;
 const sym={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',b:'B',a:'A'};
 const KC=$('#kc');KC.innerHTML=kon.map(k=>`<span>${sym[k]}</span>`).join('');
 const showK=()=>{clearTimeout(kt);KC.classList.toggle('on',kp>0);[...KC.children].forEach((s,i)=>s.classList.toggle('hit',i<kp));kt=setTimeout(()=>{kp=0;KC.classList.remove('on')},2500)};
 const chb=$('#chb');
-const calm=()=>{chaos=0;chb.classList.remove('on')};
+const calm=()=>setChaos(false);
 chb.addEventListener('click',()=>{calm();toast('Chaos mode off. Peace restored.')});
 const confetti=()=>{
   const W2=$('#win'),cv=$('#cf'),c=cv.getContext('2d');W2.classList.add('on');
@@ -465,7 +521,7 @@ const confetti=()=>{
   requestAnimationFrame(f);
 };
 const unlock=()=>{
-  chaos=1;boom=1.6;chb.classList.add('on');
+  setChaos(true);boom=1.6;
   scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   confetti();
   document.documentElement.animate([{filter:'hue-rotate(0) saturate(1)'},{filter:'hue-rotate(180deg) saturate(2)'},{filter:'hue-rotate(360deg) saturate(1)'}],{duration:2400});
