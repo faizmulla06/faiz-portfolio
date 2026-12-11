@@ -207,7 +207,7 @@ footer kbd{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line)
   </div>
   <div class="raw">m.faizmulla023@gmail.com · +91 95125 77062</div>
 </div></section>
-<footer>Built with Three.js and too much coffee. Psst — press <kbd>`</kbd> for a terminal, or try the Konami code.</footer>
+<footer>Built with Three.js and too much coffee. Psst — press <kbd>`</kbd> for a terminal, or click the page and try the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A.</footer>
 
 <style>
 #term{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(4,14,13,.7);backdrop-filter:blur(6px);padding:16px}
@@ -231,6 +231,23 @@ footer kbd{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line)
   <div id="to"></div>
   <form class="ti" id="tf"><label for="tin">faiz@portfolio:~$</label><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
 </div></div>
+<style>
+#kc{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:110;display:none;gap:6px;padding:10px 12px;background:#06120f;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#kc.on{display:flex}
+#kc span{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font:700 16px 'JetBrains Mono',monospace;color:var(--mute);transition:background .15s,color .15s,transform .15s}
+#kc span.hit{background:var(--acc);border-color:var(--acc);color:#1a0b05;transform:translateY(-3px)}
+#win{position:fixed;inset:0;z-index:150;display:none;place-items:center;text-align:center;background:rgba(4,14,13,.55);pointer-events:none}
+#win.on{display:grid}
+#win canvas{position:absolute;inset:0;width:100%;height:100%}
+#win h3{position:relative;font-size:clamp(34px,7vw,88px);color:var(--sun);text-shadow:0 0 30px rgba(255,209,102,.6),4px 4px 0 #ff6a3d;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#win p{position:relative;font:700 clamp(18px,2.4vw,26px) 'JetBrains Mono',monospace;color:var(--mint);margin:14px 0 0}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+#chb{position:fixed;top:80px;right:16px;z-index:60;display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acc);color:#1a0b05;font:700 14px Manrope,sans-serif;border:0;cursor:pointer;animation:pu 1.5s infinite}
+#chb.on{display:inline-flex}
+</style>
+<div id="kc" aria-hidden="true"></div>
+<div id="win" aria-live="polite"><canvas id="cf"></canvas><div><h3>CHEAT CODE<br>ACTIVATED</h3><p>+30 lives · chaos mode unlocked</p></div></div>
+<button id="chb" title="Turn chaos mode off">🔥 Chaos mode · click or Esc to calm</button>
 <div id="toast"></div>
 <div id="cur"></div>
 
@@ -416,7 +433,7 @@ github    github.com/faizmulla06`,
 [████████████████████] 100%
 <span class="y">✔ Great decision.</span> Redirecting you to contact...`},
  'sudo hire faiz':()=>cmds.hire(),
- chaos:()=>{chaos=chaos?0:1;return chaos?'<span class="c">Chaos mode ON.</span> Look at the hero. Type chaos again to calm it.':'Chaos mode off.'},
+ chaos:()=>{chaos=chaos?0:1;$('#chb').classList.toggle('on',!!chaos);return chaos?'<span class="c">Chaos mode ON.</span> Look at the hero. Type chaos again to calm it.':'Chaos mode off.'},
  game:()=>{close();location.hash='#play';return ''},
  ls:()=>'about.txt  projects/  skills.json  resume.pdf  secrets/',
  'cat secrets':()=>'Permission denied. Nice try though.',
@@ -432,12 +449,37 @@ $('#tf').addEventListener('submit',e=>{e.preventDefault();const v=I.value;hist.p
 I.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){I.value=hist[--hi];e.preventDefault()}if(e.key==='ArrowDown'){I.value=hist[++hi]??'';hi=Math.min(hi,hist.length)}});
 
 /* ---------- keys: ` and Konami ---------- */
-const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0,kt;
+const sym={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',b:'B',a:'A'};
+const KC=$('#kc');KC.innerHTML=kon.map(k=>`<span>${sym[k]}</span>`).join('');
+const showK=()=>{clearTimeout(kt);KC.classList.toggle('on',kp>0);[...KC.children].forEach((s,i)=>s.classList.toggle('hit',i<kp));kt=setTimeout(()=>{kp=0;KC.classList.remove('on')},2500)};
+const chb=$('#chb');
+const calm=()=>{chaos=0;chb.classList.remove('on')};
+chb.addEventListener('click',()=>{calm();toast('Chaos mode off. Peace restored.')});
+const confetti=()=>{
+  const W2=$('#win'),cv=$('#cf'),c=cv.getContext('2d');W2.classList.add('on');
+  const w=cv.width=innerWidth,h=cv.height=innerHeight,cols=['#ff6a3d','#9ff0cf','#ffd166','#7cc6ff','#eef7f3'];
+  const ps=Array.from({length:reduce?0:220},()=>({x:w/2,y:h/2,vx:(Math.random()-.5)*22,vy:Math.random()*-22-4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*5|0]}));
+  const t0=performance.now();
+  const f=t=>{c.clearRect(0,0,w,h);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(t-t0<2600)requestAnimationFrame(f);else{W2.classList.remove('on');c.clearRect(0,0,w,h)}};
+  requestAnimationFrame(f);
+};
+const unlock=()=>{
+  chaos=1;boom=1.6;chb.classList.add('on');
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  confetti();
+  document.documentElement.animate([{filter:'hue-rotate(0) saturate(1)'},{filter:'hue-rotate(180deg) saturate(2)'},{filter:'hue-rotate(360deg) saturate(1)'}],{duration:2400});
+  document.body.animate([{transform:'translate(0,0)'},{transform:'translate(-8px,4px)'},{transform:'translate(8px,-4px)'},{transform:'translate(-5px,-3px)'},{transform:'translate(0,0)'}],{duration:450,iterations:2});
+};
 addEventListener('keydown',e=>{
-  if(e.key==='Escape')close();
-  if(e.key==='`'&&document.activeElement!==I){e.preventDefault();T.classList.contains('on')?close():open()}
-  kp=(e.key===kon[kp]||e.key.toLowerCase()===kon[kp])?kp+1:(e.key===kon[0]?1:0);
-  if(kp===kon.length){kp=0;chaos=1;boom=1.4;document.body.animate([{filter:'hue-rotate(0)'},{filter:'hue-rotate(360deg)'}],{duration:1600});toast('Cheat code accepted. Chaos mode unlocked.')}
+  if(e.key==='Escape'){close();if(chaos)calm()}
+  if(e.key==='`'&&document.activeElement!==I){e.preventDefault();T.classList.contains('on')?close():open();return}
+  if(document.activeElement===I)return;
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k===kon[kp])kp++;else kp=(k===kon[0])?1:0;
+  if(kp&&e.key.startsWith('Arrow'))e.preventDefault();
+  showK();
+  if(kp===kon.length){kp=0;showK();unlock()}
 });
 }
 </script>
