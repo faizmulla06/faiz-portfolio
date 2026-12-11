@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faiz Mulla — Full-Stack and 3D Web Developer</title>
+<meta name="claude:search" content="A personal portfolio website for a full-stack and 3D web developer. Visitors explore an interactive WebGL hero, skills, experience timeline and project case studies, play a browser air hockey game, and open a hidden command-line terminal. Deep teal and coral styling, like an interactive developer resume or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2523;--bg2:#0f302d;--line:#1f4a45;--ink:#eef7f3;--mute:#9cc0b8;--acc:#ff6a3d;--mint:#9ff0cf;--sun:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,50px);margin-bottom:28px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}.btn.p{background:var(--acc);border-color:var(--acc);color:#1a0b05}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+nav.s{background:rgba(11,37,35,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:800 20px Unbounded,sans-serif;text-decoration:none}.logo b{color:var(--acc)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:700;font-size:15px}
+nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mint)}
+.tbtn{font:600 13px 'JetBrains Mono',monospace;background:var(--bg2);border:1px solid var(--line);color:var(--mint);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+@media(max-width:760px){nav ul{display:none}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">faiz<b>.</b>dev</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#exp">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#play">Play</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button class="tbtn" id="openT" title="Open terminal (press ` key)">&gt;_ terminal</button>
+</div></nav>
+
+<style>
+#top{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{position:relative;z-index:2;pointer-events:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero>div{pointer-events:auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mint);background:rgba(159,240,207,.1);border:1px solid rgba(159,240,207,.3);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px transparent}}
+#top h1{font-size:clamp(40px,7.4vw,92px);letter-spacing:-.02em}
+#top h1 span{display:block;color:var(--acc)}
+.role{font:500 clamp(18px,2.2vw,24px) Manrope,sans-serif;color:var(--mute);margin:22px 0 32px;max-width:34ch}
+.role b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hint{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}#gl{opacity:.55}}
+</style>
+<header id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <div class="tag"><i></i>Senior Software Developer · Vadodara, India</div>
+      <h1><span id="nm1">Mohammad</span><span id="nm2" style="color:var(--ink)">Faiz Mulla</span></h1>
+      <p class="role">I build <b>production web apps</b> that serve <b>400,000+ users</b> — and <b>3D, AR and XR</b> worlds you can walk around in.</p>
+      <div class="cta">
+        <a class="btn p" href="#work">See my work →</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </div>
+  </div>
+  <div class="hint">Move your pointer to bend the shape · click it to blow it up</div>
+</header>
+
+<style>
+.stats{background:var(--acc);color:#1a0b05}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:34px}
+.stats b{display:block;font:800 clamp(30px,4.6vw,54px) Unbounded,sans-serif;line-height:1}
+.stats span{font-weight:700;font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="stats"><div class="wrap">
+  <div><b data-n="400" data-s="K+">0</b><span>users on a platform I build backend for</span></div>
+  <div><b data-n="40" data-s="K">0</b><span>people online at once, at peak</span></div>
+  <div><b data-n="4" data-s="+ yrs">0</b><span>shipping for real clients</span></div>
+  <div><b data-n="4" data-s=" realities">0</b><span>web, 3D, AR and XR</span></div>
+</div></div>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:50px;align-items:start}
+.about p{font-size:19px;color:var(--mute);margin:0 0 18px}.about p b{color:var(--ink)}
+.stack3{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.stack3 span{font:600 13px 'JetBrains Mono',monospace;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:10px}}
+</style>
+<section id="about"><div class="wrap about">
+  <h2 class="rv">Two halves of one developer.</h2>
+  <div class="rv">
+    <p>By day I'm a <b>Senior Software Developer at Equanimous Technologies</b>, writing the backend, CMS and integrations behind large production platforms — background workers, AWS S3, WhatsApp chatbots, SMS OTP, payments.</p>
+    <p>The rest of the time I'm pushing the browser past where it usually goes: <b>Three.js and React Three Fiber</b> configurators, <b>location-based WebAR</b> games, and <b>mixed-reality</b> experiences for Jio Glasses.</p>
+    <p>I also build with AI — <b>OpenAI APIs, LLM workflows, AI image generation</b> — and use Claude Code and Codex daily to ship faster.</p>
+    <div class="stack3"><span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Three.js</span><span>R3F</span><span>AWS</span><span>A-Frame</span><span>8th Wall</span><span>Unity</span></div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--bg2);border-block:1px solid var(--line)}
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;transform-style:preserve-3d;transition:transform .15s,border-color .3s;overflow:hidden}
+.card:hover{border-color:var(--acc)}
+.card .art{height:150px;margin:-28px -28px 24px;display:grid;place-items:center;font:800 64px Unbounded,sans-serif;color:var(--bg);overflow:hidden;position:relative}
+.card .art svg{width:100%;height:100%}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .k{font-size:14px;color:var(--mint);font-weight:700;margin-bottom:14px}
+.card ul{margin:0 0 18px;padding-left:18px;color:var(--mute)}.card li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:600 12px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:var(--bg2);color:var(--mint)}
+@media(max-width:860px){.pj{grid-template-columns:1fr}}
+</style>
+<section id="work"><div class="wrap">
+  <h2 class="rv">Things I've built</h2>
+  <div class="pj" id="pj"></div>
+</div></section>
+
+<style>
+.tl{position:relative;padding-left:34px;max-width:860px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--acc),var(--mint))}
+.job{position:relative;margin-bottom:44px}
+.job::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.job .d{font-weight:700;color:var(--acc);font-size:14px}
+.job h3{font-size:24px;margin:6px 0 4px}
+.job .w{color:var(--mint);font-weight:700;margin-bottom:12px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}.job li{margin-bottom:6px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;max-width:860px}
+.edu div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg2)}
+.edu b{display:block;font-family:Unbounded,sans-serif;font-size:16px;margin-bottom:6px}
+.edu span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.edu{grid-template-columns:1fr}}
+</style>
+<section id="exp"><div class="wrap">
+  <h2 class="rv">Experience</h2>
+  <div class="tl">
+    <div class="job rv"><div class="d">May 2023 — Present</div><h3>Senior Software Developer</h3><div class="w">Equanimous Technologies · Vadodara, Gujarat</div>
+      <ul><li>Develop and maintain production web apps, backend functionality and CMS platforms in modern JavaScript.</li><li>Build frontend and backend features in React.js and Node.js, integrating REST APIs and third-party services.</li><li>Work on interactive 3D web experiences, AI-powered workflows and integrations across client projects.</li><li>Troubleshoot issues and work with cross-functional teams to improve application performance.</li><li>Use Claude Code and OpenAI Codex for AI-assisted implementation and debugging.</li></ul></div>
+    <div class="job rv"><div class="d">July 2022 — May 2023</div><h3>Software Developer Intern</h3><div class="w">Equanimous Technologies · Hybrid</div>
+      <ul><li>Contributed to WebAR and web projects using JavaScript, A-Frame and immersive technologies.</li><li>Built interactive UI modules, integrated APIs and shipped browser-based AR experiences.</li><li>Worked in Git workflows on real-world client projects.</li></ul></div>
+  </div>
+  <div class="edu rv">
+    <div><b>B.Tech, Computer Science and Engineering</b><span>Parul Institute of Engineering and Technology · 2023 – 2026</span></div>
+    <div><b>Diploma, Computer Engineering</b><span>Parul Polytechnic Institute · 2020 – 2023</span></div>
+  </div>
+</div></section>
+
+<style>
+#skills{background:var(--bg2);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sg{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.sg h3{font-size:16px;margin-bottom:14px;color:var(--acc)}
+.sg div{display:flex;flex-wrap:wrap;gap:8px}
+.sg span{font-size:14px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);transition:background .2s,color .2s}
+.sg span:hover{background:var(--mint);color:var(--bg)}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sk{grid-template-columns:1fr}}
+</style>
+<section id="skills"><div class="wrap">
+  <h2 class="rv">Toolbox</h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.play p{color:var(--mute);font-size:18px}
+.score{display:flex;gap:24px;font:800 40px Unbounded,sans-serif;margin:16px 0}
+.score small{display:block;font:700 13px Manrope,sans-serif;color:var(--mute)}
+#ah{width:100%;max-width:420px;aspect-ratio:3/4;display:block;margin:0 auto;border-radius:26px;background:#082019;border:3px solid var(--line);touch-action:none;cursor:none}
+@media(max-width:860px){.play{grid-template-columns:1fr}}
+</style>
+<section id="play"><div class="wrap play">
+  <div class="rv">
+    <h2>Beat me at air hockey.</h2>
+    <p>I built an XR Air Hockey game for Jio Glasses in Unity. This is its little browser cousin. Drag your coral paddle in the bottom half — first to 5 wins.</p>
+    <div class="score"><div><small>You</small><span id="sY">0</span></div><div><small>Faiz-bot</small><span id="sB">0</span></div></div>
+    <button class="btn" id="rst">Reset game</button>
+  </div>
+  <canvas id="ah" width="420" height="560" aria-label="Air hockey game"></canvas>
+</div></section>
+
+<style>
+#contact{background:var(--acc);color:#1a0b05;text-align:center;padding:110px 0}
+#contact h2{font-size:clamp(36px,7vw,84px);margin-bottom:20px}
+#contact p{font-size:19px;font-weight:600;max-width:40ch;margin:0 auto 30px}
+.cl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#contact .btn{border-color:#1a0b05;color:#1a0b05}#contact .btn.p{background:#1a0b05;color:var(--acc)}
+.raw{margin-top:26px;font:600 15px 'JetBrains Mono',monospace}
+footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
+footer kbd{font:600 12px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Let's build something weird.</h2>
+  <p>Full-stack product work, a 3D configurator, or an AR experience — I'm open to roles and projects.</p>
+  <div class="cl">
+    <a class="btn p" href="mailto:m.faizmulla023@gmail.com">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/faizmulla06" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/faizmulla06" target="_blank" rel="noopener">GitHub</a>
+    <button class="btn" id="cp">Copy email</button>
+  </div>
+  <div class="raw">m.faizmulla023@gmail.com · +91 95125 77062</div>
+</div></section>
+<footer>Built with Three.js and too much coffee. Psst — press <kbd>`</kbd> for a terminal, or try the Konami code.</footer>
+
+<style>
+#term{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(4,14,13,.7);backdrop-filter:blur(6px);padding:16px}
+#term.on{display:grid}
+.tw{width:min(760px,100%);height:min(480px,80vh);background:#06120f;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0c1d1a;font:600 13px 'JetBrains Mono',monospace;color:var(--mute)}
+.tb i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tb i+i{background:#febc2e}.tb i+i+i{background:#28c840}
+.tb button{margin-left:auto;background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;min-height:32px}
+#to{flex:1;overflow:auto;padding:14px 16px;font:14px/1.6 'JetBrains Mono',monospace;color:#cfeee3;white-space:pre-wrap}
+#to .c{color:var(--acc)}#to .m{color:var(--mint)}#to .y{color:var(--sun)}
+.ti{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line);font:14px 'JetBrains Mono',monospace;color:var(--acc)}
+.ti input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px 'JetBrains Mono',monospace}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);font-weight:700;padding:12px 20px;border-radius:999px;z-index:120;transition:transform .35s}
+#toast.on{transform:translate(-50%,0)}
+#cur{position:fixed;z-index:200;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--acc);border-radius:50%;pointer-events:none;transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:difference;display:none}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,106,61,.25)}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+</style>
+<div id="term" role="dialog" aria-label="Terminal"><div class="tw">
+  <div class="tb"><i></i><i></i><i></i>&nbsp; faiz@portfolio: ~<button id="tx" aria-label="Close terminal">close ✕</button></div>
+  <div id="to"></div>
+  <form class="ti" id="tf"><label for="tin">faiz@portfolio:~$</label><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
+</div></div>
+<div id="toast"></div>
+<div id="cur"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- data ---------- */
+const projects=[
+ {t:'GTL — Large-Scale Digital Platform',k:'Confidential · backend + CMS',c:'#ff6a3d',art:'net',
+  b:['Backend and CMS for a platform with 400,000+ users and 30–40K online at once.','Background workers that generate custom avatar images on demand.','Amazon S3 asset storage inside existing AWS infrastructure.','WhatsApp API notifications, a WhatsApp chatbot, and SMS OTP.'],
+  s:['Node.js','Workers','AWS S3','WhatsApp API','SMS API','CMS']},
+ {t:'3D Product Configurator + CMS',k:'Customise T-shirts and socks in 3D',c:'#9ff0cf',art:'shirt',
+  b:['CMS for 3D models, UV maps, sizes, colour variants and cliparts.','WordPress and WooCommerce APIs for checkout, payment and orders.','AI image generation for custom product designs.','Built alongside a teammate who owned the 3D configurator UI.'],
+  s:['React','Three.js','R3F','Node.js','WooCommerce','AI APIs']},
+ {t:'AR Treasure Hunt',k:'Location-based WebAR game',c:'#ffd166',art:'map',
+  b:['AR objects appear at real GPS spots using Maps API and geofencing.','Walk close to collect automatically — scoring, timers, leaderboard.','Tuned for smooth play in mobile browsers, no app install.'],
+  s:['8th Wall','A-Frame','WebAR','Maps API','JavaScript']},
+ {t:'XR Air Hockey',k:'Mixed reality for Jio Glasses',c:'#7cc6ff',art:'puck',
+  b:['Mixed-reality air hockey played through immersive glasses and handheld controllers.','Built the gameplay mechanics and immersive interactions.','Want a taste? Scroll down and play the browser version.'],
+  s:['Unity','Jio Immersive','XR']}
+];
+const arts={
+ net:c=>{let s='';const p=[[40,40],[120,30],[200,70],[290,40],[360,90],[80,110],[170,120],[260,120],[340,30]];p.forEach((a,i)=>p.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<130)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#1a0b05" stroke-opacity=".35"/>`}));p.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#1a0b05"/>`);return s},
+ shirt:()=>`<path d="M150 30 l-40 20 -20 30 25 12 10-12 v60 h90 v-60 l10 12 25-12 -20-30 -40-20 q-20 18 -40 0z" fill="#0b2523"/><circle cx="195" cy="85" r="14" fill="#ff6a3d"/><path d="M80 120 h60 M260 40 h40 M270 120 h50" stroke="#0b2523" stroke-width="3" stroke-dasharray="4 6"/>`,
+ map:()=>`<path d="M0 100 Q80 60 150 95 T300 80 T400 100" stroke="#0b2523" stroke-width="3" fill="none" stroke-dasharray="6 8"/><path d="M200 30 a22 22 0 0 1 22 22 c0 18-22 40-22 40 s-22-22-22-40 a22 22 0 0 1 22-22z" fill="#ff6a3d"/><circle cx="200" cy="52" r="8" fill="#ffd166"/><text x="300" y="60" font-size="40" font-weight="800" fill="#0b2523">✕</text>`,
+ puck:()=>`<rect x="70" y="20" width="260" height="115" rx="20" fill="none" stroke="#0b2523" stroke-width="4"/><line x1="200" y1="20" x2="200" y2="135" stroke="#0b2523" stroke-width="3"/><circle cx="200" cy="77" r="26" fill="none" stroke="#0b2523" stroke-width="3"/><circle cx="140" cy="60" r="13" fill="#0b2523"/><circle cx="280" cy="95" r="18" fill="#ff6a3d" stroke="#0b2523" stroke-width="4"/>`
+};
+$('#pj').innerHTML=projects.map(p=>`<article class="card rv"><div class="art" style="background:${p.c}"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art](p.c)}</svg></div><h3>${p.t}</h3><div class="k">${p.k}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const skills=[
+ ['Frontend',['React.js','Tailwind CSS','JavaScript','HTML','CSS','Responsive UI']],
+ ['Backend',['Node.js','Express.js','REST APIs','MongoDB','Authentication','Background workers']],
+ ['3D Web',['Three.js','React Three Fiber','WebGL','3D model integration','Interactive 3D']],
+ ['AR / XR',['WebAR','A-Frame','8th Wall','Unity','Markerless AR','Jio Immersive']],
+ ['Cloud & Integrations',['AWS','Amazon S3','Amazon EC2','WhatsApp API','SMS API','Maps API']],
+ ['AI',['OpenAI APIs','LLM integration','Prompt engineering','AI image generation','AI agents','Claude Code','Codex']],
+ ['CMS & Commerce',['WordPress','WooCommerce API','Custom CMS','Product management']],
+ ['Tools',['Git','GitHub','VS Code']]
+];
+$('#sk').innerHTML=skills.map(([h,l])=>`<div class="sg rv"><h3>${h}</h3><div>${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- nav, reveal, counters ---------- */
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,s=el.dataset.s;cio.unobserve(el);if(reduce){el.textContent=n+s;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-(1-k)**3));el.textContent=v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+/* ---------- text scramble ---------- */
+const scr=(el,d)=>{if(reduce)return;const fin=el.textContent,ch='!<>-_\\/[]{}=+*^?#01';let f=0;const tot=fin.length*3;setTimeout(function g(){el.textContent=fin.split('').map((c,i)=>i<f/3?c:(c===' '?' ':ch[Math.random()*ch.length|0])).join('');if(f++<tot)requestAnimationFrame(g);else el.textContent=fin},d)};
+scr($('#nm1'),200);scr($('#nm2'),500);
+
+/* ---------- card tilt ---------- */
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* ---------- custom cursor ---------- */
+const cur=$('#cur');
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.card,input')));
+
+/* ---------- toast + copy ---------- */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('m.faizmulla023@gmail.com');toast('Email copied — talk soon!')}catch(e){toast('m.faizmulla023@gmail.com')}});
+
+/* ---------- three.js hero ---------- */
+let chaos=0,boom=0;
+if(window.THREE){
+  const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=7;
+  const geo=new THREE.TorusKnotGeometry(1.5,.48,260,28);
+  const base=geo.attributes.position.array.slice();
+  const N=base.length/3,col=new Float32Array(N*3),vel=new Float32Array(N*3);
+  const cA=new THREE.Color('#ff6a3d'),cB=new THREE.Color('#9ff0cf'),tmp=new THREE.Color();
+  for(let i=0;i<N;i++){tmp.copy(cA).lerp(cB,(base[i*3+1]+2)/4);col.set([tmp.r,tmp.g,tmp.b],i*3);vel[i*3]=(Math.random()-.5);vel[i*3+1]=(Math.random()-.5);vel[i*3+2]=(Math.random()-.5)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(base),3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.95}));
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.9,1),new THREE.MeshBasicMaterial({color:'#9ff0cf',wireframe:true,transparent:true,opacity:.08}));
+  const G=new THREE.Group();G.add(pts,wire);S.add(G);
+  const sg=new THREE.BufferGeometry(),sp=new Float32Array(1500);for(let i=0;i<1500;i++)sp[i]=(Math.random()-.5)*30;sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.03,color:'#9cc0b8',transparent:true,opacity:.5})));
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w>860?2.3:0};
+  const ro=new ResizeObserver(size);ro.observe(cv);size();
+  const m={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=-(e.clientY/innerHeight)*2+1});
+  cv.parentElement.addEventListener('click',e=>{if(e.target.closest('a,button'))return;boom=1});
+  const pa=pg.attributes.position.array,v3=new THREE.Vector3();
+  let t=0;
+  const loop=()=>{
+    t+=.01*(1+chaos*3);m.x+=(m.tx-m.x)*.06;m.y+=(m.ty-m.y)*.06;
+    G.rotation.y=t*.4+m.x*.6;G.rotation.x=Math.sin(t*.3)*.3-m.y*.4;
+    G.position.y=-scrollY*.002;
+    boom*=.965;
+    const mp=new THREE.Vector3(m.x*3.2-G.position.x*.4,m.y*2.2,1.5);
+    G.worldToLocal(v3.copy(mp));
+    for(let i=0;i<N;i++){const j=i*3,bx=base[j],by=base[j+1],bz=base[j+2];
+      const w=Math.sin(bx*2+t*2)*.08*(1+chaos*4);
+      let x=bx*(1+w)+vel[j]*boom*6,y=by*(1+w)+vel[j+1]*boom*6,z=bz*(1+w)+vel[j+2]*boom*6;
+      const dx=x-v3.x,dy=y-v3.y,dz=z-v3.z,d=dx*dx+dy*dy+dz*dz;
+      if(d<1.6){const f=(1.6-d)*.45;x+=dx*f;y+=dy*f;z+=dz*f}
+      pa[j]=x;pa[j+1]=y;pa[j+2]=z}
+    pg.attributes.position.needsUpdate=true;
+    wire.rotation.y=-t*.2;wire.rotation.z=t*.1;
+    R.render(S,C);
+    if(!reduce)requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+/* ---------- air hockey ---------- */
+const ah=$('#ah'),x=ah.getContext('2d'),W=420,H=560,GW=140;
+let pk,me,bot,sc=[0,0],msg='Tap to start',run=false;
+const reset=(dir)=>{pk={x:W/2,y:H/2,vx:0,vy:dir?dir*2:0,r:14};me={x:W/2,y:H-70,px:W/2,py:H-70,r:28};bot={x:W/2,y:70,r:28}};
+reset(0);
+const toC=e=>{const r=ah.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
+ah.addEventListener('pointerdown',e=>{if(!run){run=true;msg='';if(sc[0]>=5||sc[1]>=5){sc=[0,0];upd()}}ah.setPointerCapture(e.pointerId);mv(e)});
+const mv=e=>{const p=toC(e);me.x=Math.max(me.r,Math.min(W-me.r,p.x));me.y=Math.max(H/2+me.r,Math.min(H-me.r,p.y))};
+ah.addEventListener('pointermove',mv);
+const upd=()=>{$('#sY').textContent=sc[0];$('#sB').textContent=sc[1]};
+$('#rst').addEventListener('click',()=>{sc=[0,0];upd();reset(0);run=false;msg='Tap to start'});
+const hit=(p)=>{const dx=pk.x-p.x,dy=pk.y-p.y,d=Math.hypot(dx,dy),md=pk.r+p.r;if(d<md&&d>0){const nx=dx/d,ny=dy/d;pk.x=p.x+nx*md;pk.y=p.y+ny*md;const pvx=(p.x-(p.px??p.x)),pvy=(p.y-(p.py??p.y));const dot=pk.vx*nx+pk.vy*ny;pk.vx-=2*dot*nx;pk.vy-=2*dot*ny;pk.vx+=pvx*.6+nx*1.5;pk.vy+=pvy*.6+ny*1.5}};
+const step=()=>{
+  if(run){
+    const tx=pk.y<H/2?pk.x:W/2,ty=pk.y<H/2?Math.min(pk.y-20,H/2-bot.r):70;
+    bot.px=bot.x;bot.py=bot.y;bot.x+=Math.max(-4.2,Math.min(4.2,tx-bot.x));bot.y+=Math.max(-3.4,Math.min(3.4,ty-bot.y));
+    bot.y=Math.max(bot.r,Math.min(H/2-bot.r,bot.y));
+    pk.x+=pk.vx;pk.y+=pk.vy;pk.vx*=.993;pk.vy*=.993;
+    const sp=Math.hypot(pk.vx,pk.vy);if(sp>16){pk.vx*=16/sp;pk.vy*=16/sp}
+    if(pk.x<pk.r||pk.x>W-pk.r){pk.vx*=-1;pk.x=Math.max(pk.r,Math.min(W-pk.r,pk.x))}
+    const inG=Math.abs(pk.x-W/2)<GW/2;
+    if(pk.y<pk.r){if(inG){sc[0]++;goal('You score!',1)}else{pk.vy*=-1;pk.y=pk.r}}
+    if(pk.y>H-pk.r){if(inG){sc[1]++;goal('Faiz-bot scores',-1)}else{pk.vy*=-1;pk.y=H-pk.r}}
+    hit(me);hit(bot);
+  }
+  me.px=me.x;me.py=me.y;
+  draw();requestAnimationFrame(step);
+};
+const goal=(m,d)=>{upd();if(sc[0]>=5||sc[1]>=5){run=false;msg=sc[0]>=5?'You win! Now hire me 😄':'Faiz-bot wins. Again?';if(sc[0]>=5)toast('Respect. You beat the bot.');reset(0)}else{msg=m;setTimeout(()=>msg='',900);reset(d)}};
+const disc=(p,c)=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=c;x.fill();x.beginPath();x.arc(p.x,p.y,p.r*.45,0,7);x.fillStyle='rgba(0,0,0,.25)';x.fill()};
+const draw=()=>{
+  x.clearRect(0,0,W,H);
+  x.strokeStyle='#1f4a45';x.lineWidth=3;
+  x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+  x.beginPath();x.arc(W/2,H/2,60,0,7);x.stroke();
+  x.fillStyle='#ff6a3d';x.fillRect(W/2-GW/2,0,GW,6);x.fillStyle='#9ff0cf';x.fillRect(W/2-GW/2,H-6,GW,6);
+  disc(bot,'#9ff0cf');disc(me,'#ff6a3d');
+  x.shadowColor='#ffd166';x.shadowBlur=18;disc(pk,'#ffd166');x.shadowBlur=0;
+  if(msg){x.fillStyle='#eef7f3';x.font='700 22px Unbounded, sans-serif';x.textAlign='center';x.fillText(msg,W/2,H/2-80)}
+};
+step();
+
+/* ---------- terminal ---------- */
+const T=$('#term'),O=$('#to'),I=$('#tin');let hist=[],hi=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const out=h=>{O.insertAdjacentHTML('beforeend',h+'\n');O.scrollTop=O.scrollHeight};
+const cmds={
+ help:()=>`<span class="m">Available commands</span>
+  whoami      who is this guy
+  skills      the toolbox
+  projects    things I've built
+  experience  where I've worked
+  contact     how to reach me
+  hire        the best command
+  chaos       mess with the 3D hero
+  game        jump to air hockey
+  clear       clear the screen
+  exit        close the terminal`,
+ whoami:()=>`<span class="y">Mohammad Faiz Makbulhusen Mulla</span>
+Full-Stack Developer | 3D Web Developer
+Senior Software Developer @ Equanimous Technologies, Vadodara`,
+ skills:()=>skills.map(([h,l])=>`<span class="c">${h.padEnd(22)}</span>${l.join(', ')}`).join('\n'),
+ projects:()=>projects.map((p,i)=>`<span class="c">[${i+1}]</span> <span class="y">${p.t}</span>\n    ${p.k}`).join('\n'),
+ experience:()=>`<span class="c">2023 — now </span> Senior Software Developer, Equanimous Technologies
+<span class="c">2022 — 2023</span> Software Developer Intern, Equanimous Technologies`,
+ contact:()=>`email     m.faizmulla023@gmail.com
+phone     +91 95125 77062
+linkedin  linkedin.com/in/faizmulla06
+github    github.com/faizmulla06`,
+ hire:()=>{setTimeout(()=>{close();location.hash='#contact'},1400);return `<span class="m">Initiating hiring sequence...</span>
+[████████████████████] 100%
+<span class="y">✔ Great decision.</span> Redirecting you to contact...`},
+ 'sudo hire faiz':()=>cmds.hire(),
+ chaos:()=>{chaos=chaos?0:1;return chaos?'<span class="c">Chaos mode ON.</span> Look at the hero. Type chaos again to calm it.':'Chaos mode off.'},
+ game:()=>{close();location.hash='#play';return ''},
+ ls:()=>'about.txt  projects/  skills.json  resume.pdf  secrets/',
+ 'cat secrets':()=>'Permission denied. Nice try though.',
+ 'rm -rf /':()=>'<span class="c">Whoa.</span> Not on my portfolio.',
+ exit:()=>{close();return ''}
+};
+const run1=v=>{out(`<span class="c">faiz@portfolio:~$</span> ${esc(v)}`);const k=v.trim().toLowerCase();if(!k)return;if(k==='clear'){O.innerHTML='';return}const f=cmds[k];out(f?f():`command not found: ${esc(k)} — try <span class="m">help</span>`)};
+const open=()=>{T.classList.add('on');if(!O.innerHTML){out(`<span class="m">Welcome to faiz.dev v1.0</span> — type <span class="y">help</span> to begin.`)}setTimeout(()=>I.focus(),30)};
+const close=()=>T.classList.remove('on');
+$('#openT').addEventListener('click',open);$('#tx').addEventListener('click',close);
+T.addEventListener('click',e=>{if(e.target===T)close()});
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const v=I.value;hist.push(v);hi=hist.length;I.value='';run1(v)});
+I.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){I.value=hist[--hi];e.preventDefault()}if(e.key==='ArrowDown'){I.value=hist[++hi]??'';hi=Math.min(hi,hist.length)}});
+
+/* ---------- keys: ` and Konami ---------- */
+const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')close();
+  if(e.key==='`'&&document.activeElement!==I){e.preventDefault();T.classList.contains('on')?close():open()}
+  kp=(e.key===kon[kp]||e.key.toLowerCase()===kon[kp])?kp+1:(e.key===kon[0]?1:0);
+  if(kp===kon.length){kp=0;chaos=1;boom=1.4;document.body.animate([{filter:'hue-rotate(0)'},{filter:'hue-rotate(360deg)'}],{duration:1600});toast('Cheat code accepted. Chaos mode unlocked.')}
+});
+}
+</script>
+</body>
+</html>
