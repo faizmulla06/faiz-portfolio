@@ -63,7 +63,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
   <div class="wrap hero">
     <div>
       <div class="tag" data-c="⚠ Chaos mode engaged · do not touch anything"><i></i>Senior Software Developer · Vadodara, India</div>
-      <h1><span id="nm1">Mohammad</span><span id="nm2" style="color:var(--ink)">Faiz Mulla</span></h1>
+      <h1><span id="nm1">M. Faiz</span><span id="nm2" style="color:var(--ink)">Mulla</span></h1>
       <p class="role">I build <b>production web apps</b> that serve <b>400,000+ users</b> — and <b>3D, AR and XR</b> worlds you can walk around in.</p>
       <div class="cta">
         <a class="btn p" href="#work">See my work →</a>
@@ -111,7 +111,7 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
     <p>By day I'm a <b>Senior Software Developer at Equanimous Technologies</b>, writing the backend, CMS and integrations behind large production platforms — background workers, AWS S3, WhatsApp chatbots, SMS OTP, payments.</p>
     <p>The rest of the time I'm pushing the browser past where it usually goes: <b>Three.js and React Three Fiber</b> configurators, <b>location-based WebAR</b> games, and <b>mixed-reality</b> experiences for Jio Glasses.</p>
     <p>I also build with AI — <b>OpenAI APIs, LLM workflows, AI image generation</b> — and use Claude Code and Codex daily to ship faster.</p>
-    <div class="stack3"><span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Three.js</span><span>R3F</span><span>AWS</span><span>A-Frame</span><span>8th Wall</span><span>Unity</span></div>
+    <div class="stack3"><span>TypeScript</span><span>Next.js</span><span>React.js</span><span>Node.js</span><span>Express</span><span>Supabase</span><span>MongoDB</span><span>Three.js</span><span>R3F</span><span>AWS</span><span>A-Frame</span><span>8th Wall</span><span>Unity</span></div>
   </div>
 </div></section>
 
@@ -328,27 +328,28 @@ const projects=[
  {t:'AR Treasure Hunt',k:'Location-based WebAR game',c:'#ffd166',art:'map',
   b:['AR objects appear at real GPS spots using Maps API and geofencing.','Walk close to collect automatically — scoring, timers, leaderboard.','Tuned for smooth play in mobile browsers, no app install.'],
   s:['8th Wall','A-Frame','WebAR','Maps API','JavaScript']},
- {t:'XR Air Hockey',k:'Mixed reality for Jio Glasses',c:'#7cc6ff',art:'puck',
-  b:['Mixed-reality air hockey played through immersive glasses and handheld controllers.','Built the gameplay mechanics and immersive interactions.','Want a taste? Scroll down and play the browser version.'],
-  s:['Unity','Jio Immersive','XR']}
+ {t:'AnimArt',k:'Personalized art and AR commerce platform',c:'#7cc6ff',art:'animart',
+  b:['Customers create artwork, order it on a physical product, then scan the product to unlock a WebAR experience.','Three creation modes: Cloudinary-cut photo silhouettes, personal videos mapped onto product templates with four-corner homography, and names built from human figures.','One creation object for every mode: Preview Ready → Approved Manifest → SHA-256 Approval Lock → Order Snapshot, on a shared JSON Schema contract.','Next.js 16 App Router app plus Node.js polling workers, on Supabase with phase-numbered migrations, Stripe payments and Upstash Redis rate limiting.'],
+  s:['TypeScript','Next.js 16','React','Node.js','Supabase','Stripe','Cloudinary','Upstash Redis','JSON Schema','WebAR']}
 ];
 const arts={
  net:c=>{let s='';const p=[[40,40],[120,30],[200,70],[290,40],[360,90],[80,110],[170,120],[260,120],[340,30]];p.forEach((a,i)=>p.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<130)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#1a0b05" stroke-opacity=".35"/>`}));p.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#1a0b05"/>`);return s},
  shirt:()=>`<path d="M150 30 l-40 20 -20 30 25 12 10-12 v60 h90 v-60 l10 12 25-12 -20-30 -40-20 q-20 18 -40 0z" fill="#0b2523"/><circle cx="195" cy="85" r="14" fill="#ff6a3d"/><path d="M80 120 h60 M260 40 h40 M270 120 h50" stroke="#0b2523" stroke-width="3" stroke-dasharray="4 6"/>`,
  map:()=>`<path d="M0 100 Q80 60 150 95 T300 80 T400 100" stroke="#0b2523" stroke-width="3" fill="none" stroke-dasharray="6 8"/><path d="M200 30 a22 22 0 0 1 22 22 c0 18-22 40-22 40 s-22-22-22-40 a22 22 0 0 1 22-22z" fill="#ff6a3d"/><circle cx="200" cy="52" r="8" fill="#ffd166"/><text x="300" y="60" font-size="40" font-weight="800" fill="#0b2523">✕</text>`,
- puck:()=>`<rect x="70" y="20" width="260" height="115" rx="20" fill="none" stroke="#0b2523" stroke-width="4"/><line x1="200" y1="20" x2="200" y2="135" stroke="#0b2523" stroke-width="3"/><circle cx="200" cy="77" r="26" fill="none" stroke="#0b2523" stroke-width="3"/><circle cx="140" cy="60" r="13" fill="#0b2523"/><circle cx="280" cy="95" r="18" fill="#ff6a3d" stroke="#0b2523" stroke-width="4"/>`
+ animart:()=>`<path d="M130 36 v-12 h12 M270 36 v-12 h-12 M130 114 v12 h12 M270 114 v12 h-12" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/><rect x="152" y="34" width="96" height="82" rx="6" fill="#eef7f3" stroke="#0b2523" stroke-width="4"/><circle cx="200" cy="60" r="12" fill="#0b2523"/><path d="M174 110 q0-28 26-28 q26 0 26 28z" fill="#0b2523"/><line x1="138" y1="75" x2="262" y2="75" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="5 6"/><text x="50" y="92" font-size="46" font-weight="800" font-family="Unbounded,sans-serif" fill="#0b2523">Aa</text><circle cx="335" cy="75" r="25" fill="none" stroke="#0b2523" stroke-width="4"/><path d="M327 62 l20 13 -20 13z" fill="#0b2523"/>`
 };
 $('#pj').innerHTML=projects.map(p=>`<article class="card rv"><div class="art" style="background:${p.c}"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art](p.c)}</svg></div><h3>${p.t}</h3><div class="k">${p.k}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const skills=[
- ['Frontend',['React.js','Tailwind CSS','JavaScript','HTML','CSS','Responsive UI']],
- ['Backend',['Node.js','Express.js','REST APIs','MongoDB','Authentication','Background workers']],
+ ['Languages & Tools',['TypeScript','JavaScript','SQL','HTML','CSS','Git','GitHub','VS Code']],
+ ['Frontend',['Next.js (App Router)','React.js','Server-side rendering','Tailwind CSS','Responsive web development','UI development']],
+ ['Backend',['Node.js','Express.js','REST APIs','Background workers','Authentication','API integration','JSON Schema']],
+ ['Databases & Services',['Supabase (Postgres, Auth, Storage)','PostgreSQL','MongoDB','Upstash Redis']],
  ['3D Web',['Three.js','React Three Fiber','WebGL','3D model integration','Interactive 3D']],
- ['AR / XR',['WebAR','A-Frame','8th Wall','Unity','Markerless AR','Jio Immersive']],
- ['Cloud & Integrations',['AWS','Amazon S3','Amazon EC2','WhatsApp API','SMS API','Maps API']],
- ['AI',['OpenAI APIs','LLM integration','Prompt engineering','AI image generation','AI agents','Claude Code','Codex']],
- ['CMS & Commerce',['WordPress','WooCommerce API','Custom CMS','Product management']],
- ['Tools',['Git','GitHub','VS Code']]
+ ['AR / XR',['WebAR','A-Frame','8th Wall','Unity','Markerless AR','XR applications','Jio Immersive']],
+ ['CMS & Commerce',['WordPress','WooCommerce API','Stripe','Custom CMS','Product management']],
+ ['Cloud & Integrations',['AWS','Amazon S3','Amazon EC2','Cloudinary','WhatsApp API','SMS API','Maps API']],
+ ['AI',['OpenAI APIs','LLM integration','Prompt engineering','AI image generation','AI agent workflows','Claude Code','OpenAI Codex']]
 ];
 $('#sk').innerHTML=skills.map(([h,l])=>`<div class="sg rv"><h3>${h}</h3><div>${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
