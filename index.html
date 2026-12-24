@@ -127,6 +127,9 @@ nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--mi
 .card ul{margin:0 0 18px;padding-left:18px;color:var(--mute)}.card li{margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font:600 12px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:var(--bg2);color:var(--mint)}
+.card .lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.card .lk a{font:700 14px Manrope,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:border-color .2s,color .2s}
+.card .lk a:hover{border-color:var(--acc);color:var(--acc)}
 @media(max-width:860px){.pj{grid-template-columns:1fr}}
 </style>
 <section id="work"><div class="wrap">
@@ -330,15 +333,25 @@ const projects=[
   s:['8th Wall','A-Frame','WebAR','Maps API','JavaScript']},
  {t:'AnimArt',k:'Personalized art and AR commerce platform',c:'#7cc6ff',art:'animart',
   b:['Customers create artwork, order it on a physical product, then scan the product to unlock a WebAR experience.','Three creation modes: Cloudinary-cut photo silhouettes, personal videos mapped onto product templates with four-corner homography, and names built from human figures.','One creation object for every mode: Preview Ready → Approved Manifest → SHA-256 Approval Lock → Order Snapshot, on a shared JSON Schema contract.','Next.js 16 App Router app plus Node.js polling workers, on Supabase with phase-numbered migrations, Stripe payments and Upstash Redis rate limiting.'],
-  s:['TypeScript','Next.js 16','React','Node.js','Supabase','Stripe','Cloudinary','Upstash Redis','JSON Schema','WebAR']}
+  s:['TypeScript','Next.js 16','React','Node.js','Supabase','Stripe','Cloudinary','Upstash Redis','JSON Schema','WebAR']},
+ {t:'Stardust Selfie',k:'Your selfie as glowing particles over a night city',c:'#1b1640',art:'stardust',
+  b:['Take or upload a selfie; the person is cut out right in the browser with MediaPipe, so photos never leave the phone.','Rebuilds you as thousands of glowing dots in a custom Three.js point shader, over a procedurally drawn night skyline.','A stardust slider blows part of you away as drifting dust; touch pushes the dots aside.','Saves a 1080×1920 photo or a short video; a Canvas 2D fallback runs where WebGL is missing.'],
+  s:['Next.js 16','TypeScript','Three.js','GLSL','MediaPipe','Canvas 2D'],
+  l:[['Live app','https://particle-selfie.vercel.app'],['Code on GitHub','https://github.com/faizmulla06/particle-selfie']]}
 ];
 const arts={
+ stardust:()=>{let s='';const r=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+  [[10,70,40],[52,50,30],[86,84,36],[300,60,34],[336,40,26],[364,76,36]].forEach(([x,h,w],i)=>{s+=`<rect x="${x}" y="${150-h}" width="${w}" height="${h}" fill="#0b0a24"/>`;for(let k=0;k<6;k++)if(r(i*9+k)>.45)s+=`<rect x="${x+5+(k%3)*10}" y="${150-h+8+Math.floor(k/3)*14}" width="4" height="6" fill="#ffcf7a" opacity=".8"/>`});
+  for(let i=0;i<520;i++){const a=r(i)*Math.PI*2,u=r(i+.5);let x,y;if(u<.45){x=200+Math.cos(a)*30*Math.sqrt(r(i+.3));y=52+Math.sin(a)*36*Math.sqrt(r(i+.3))}else{x=200+(r(i+.7)-.5)*120;y=96+r(i+.9)*56;if(Math.abs(x-200)>20+(y-96)*1.4)continue}
+   const d=r(i+.11)<.25&&x>205;if(d){x+=30+r(i+.2)*110;y-=r(i+.4)*40}
+   s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(d?.9:1.4)+r(i+.6)}" fill="${['#ffe3b8','#ff9ccf','#9fd4ff'][i%3]}" opacity="${d?.55:.9}"/>`}
+  return s},
  net:c=>{let s='';const p=[[40,40],[120,30],[200,70],[290,40],[360,90],[80,110],[170,120],[260,120],[340,30]];p.forEach((a,i)=>p.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<130)s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#1a0b05" stroke-opacity=".35"/>`}));p.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#1a0b05"/>`);return s},
  shirt:()=>`<path d="M150 30 l-40 20 -20 30 25 12 10-12 v60 h90 v-60 l10 12 25-12 -20-30 -40-20 q-20 18 -40 0z" fill="#0b2523"/><circle cx="195" cy="85" r="14" fill="#ff6a3d"/><path d="M80 120 h60 M260 40 h40 M270 120 h50" stroke="#0b2523" stroke-width="3" stroke-dasharray="4 6"/>`,
  map:()=>`<path d="M0 100 Q80 60 150 95 T300 80 T400 100" stroke="#0b2523" stroke-width="3" fill="none" stroke-dasharray="6 8"/><path d="M200 30 a22 22 0 0 1 22 22 c0 18-22 40-22 40 s-22-22-22-40 a22 22 0 0 1 22-22z" fill="#ff6a3d"/><circle cx="200" cy="52" r="8" fill="#ffd166"/><text x="300" y="60" font-size="40" font-weight="800" fill="#0b2523">✕</text>`,
  animart:()=>`<path d="M130 36 v-12 h12 M270 36 v-12 h-12 M130 114 v12 h12 M270 114 v12 h-12" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/><rect x="152" y="34" width="96" height="82" rx="6" fill="#eef7f3" stroke="#0b2523" stroke-width="4"/><circle cx="200" cy="60" r="12" fill="#0b2523"/><path d="M174 110 q0-28 26-28 q26 0 26 28z" fill="#0b2523"/><line x1="138" y1="75" x2="262" y2="75" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="5 6"/><text x="50" y="92" font-size="46" font-weight="800" font-family="Unbounded,sans-serif" fill="#0b2523">Aa</text><circle cx="335" cy="75" r="25" fill="none" stroke="#0b2523" stroke-width="4"/><path d="M327 62 l20 13 -20 13z" fill="#0b2523"/>`
 };
-$('#pj').innerHTML=projects.map(p=>`<article class="card rv"><div class="art" style="background:${p.c}"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art](p.c)}</svg></div><h3>${p.t}</h3><div class="k">${p.k}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('#pj').innerHTML=projects.map(p=>`<article class="card rv"><div class="art" style="background:${p.c}"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${arts[p.art](p.c)}</svg></div><h3>${p.t}</h3><div class="k">${p.k}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>${p.l?`<div class="lk">${p.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}</article>`).join('');
 
 const skills=[
  ['Languages & Tools',['TypeScript','JavaScript','SQL','HTML','CSS','Git','GitHub','VS Code']],
